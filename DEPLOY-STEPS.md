@@ -15,8 +15,6 @@ git remote add origin https://github.com/<your-username>/personal-site.git
 git push -u origin main
 ```
 
-（也可以請 agent 用 `<local-token-file>` 裡的 token 明確 URL push，不用 `git remote add`。）
-
 ## 2. 設定 Notion（部落格內容源）
 
 1. 到 <https://www.notion.so/my-integrations> 建立一個新的 internal integration，取得
