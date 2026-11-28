@@ -44,20 +44,21 @@ function getDatabaseId(): string {
   return id;
 }
 
+/** Notion 把含粗體／行內程式碼／連結的文字拆成多個片段，要全部串起來才是完整字串。 */
+function joinText(parts: { plain_text: string }[]): string {
+  return parts.map((part) => part.plain_text).join("");
+}
+
 function toSummary(page: PageObjectResponse): BlogPostSummary {
   const props = page.properties;
 
   const title =
-    props.Title?.type === "title"
-      ? (props.Title.title[0]?.plain_text ?? "")
-      : "";
+    props.Title?.type === "title" ? joinText(props.Title.title) : "";
   const slug =
-    props.Slug?.type === "rich_text"
-      ? (props.Slug.rich_text[0]?.plain_text ?? "")
-      : "";
+    props.Slug?.type === "rich_text" ? joinText(props.Slug.rich_text) : "";
   const summary =
     props.Summary?.type === "rich_text"
-      ? (props.Summary.rich_text[0]?.plain_text ?? "")
+      ? joinText(props.Summary.rich_text)
       : "";
   const date =
     props.Date?.type === "date" ? (props.Date.date?.start ?? "") : "";

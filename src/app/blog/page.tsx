@@ -2,6 +2,9 @@ import Link from "next/link";
 import { mockSummaries } from "@/lib/mock-posts";
 import { listPublishedPosts } from "@/lib/notion";
 
+// 每 60 秒重新產生一次，新發布的文章不必重新部署就會出現（否則會停在 build 當下的內容）。
+export const revalidate = 60;
+
 // Notion 尚未設定（無 NOTION_TOKEN / NOTION_DATABASE_ID）時，退回假資料，方便本地開發。
 async function loadPosts() {
   try {

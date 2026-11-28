@@ -100,4 +100,36 @@ describe("notion client", () => {
       }),
     );
   });
+
+  it("joins every rich_text segment of title, slug and summary", async () => {
+    queryMock.mockResolvedValue({
+      results: [
+        {
+          ...samplePage,
+          properties: {
+            ...samplePage.properties,
+            Title: {
+              type: "title",
+              title: [{ plain_text: "Hello " }, { plain_text: "bold world" }],
+            },
+            Slug: {
+              type: "rich_text",
+              rich_text: [{ plain_text: "hello-" }, { plain_text: "world" }],
+            },
+            Summary: {
+              type: "rich_text",
+              rich_text: [{ plain_text: "use " }, { plain_text: "`code`" }],
+            },
+          },
+        },
+      ],
+    });
+    const { listPublishedPosts } = await import("../src/lib/notion");
+
+    const [post] = await listPublishedPosts();
+
+    expect(post.title).toBe("Hello bold world");
+    expect(post.slug).toBe("hello-world");
+    expect(post.summary).toBe("use `code`");
+  });
 });

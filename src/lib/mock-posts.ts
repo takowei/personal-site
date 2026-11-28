@@ -33,3 +33,10 @@ export const mockPosts: Record<string, BlogPost> = {
       "# 這個網站是怎麼做出來的\n\n用 Next.js 蓋前台，Notion 當內容來源，Railway 一鍵部署。",
   },
 };
+
+/** 只查自有屬性：`/blog/toString` 之類的 slug 不能命中 Object.prototype。 */
+export function findMockPost(slug: string): BlogPost | null {
+  return Object.prototype.hasOwnProperty.call(mockPosts, slug)
+    ? mockPosts[slug]
+    : null;
+}

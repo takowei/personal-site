@@ -1,22 +1,24 @@
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { mockPosts } from "@/lib/mock-posts";
+import { findMockPost } from "@/lib/mock-posts";
 import { getPostBySlug } from "@/lib/notion";
 
 async function loadPost(slug: string) {
   try {
     return { post: await getPostBySlug(slug), isMock: false };
   } catch {
-    return { post: mockPosts[slug] ?? null, isMock: true };
+    return { post: findMockPost(slug), isMock: true };
   }
 }
 
 export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const { post, isMock } = await loadPost(params.slug);
+  // Next 16：params 是 Promise，必須 await。
+  const { slug } = await params;
+  const { post, isMock } = await loadPost(slug);
 
   if (!post) {
     notFound();
