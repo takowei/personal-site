@@ -14,15 +14,13 @@ export interface Project {
 export const researchProjects: Project[] = [
   {
     slug: "capstone",
-    name: "畢業專題 — LLM Agent 記憶 vs 推理鑑別",
-    tagline: "東華大學資工系，指導教授雍忠",
+    name: "畢業專題 — 中職版 SIERA 投手指標",
+    tagline: "東華大學資工系，4 人團隊，雍忠教授指導",
     description:
-      "用中華職棒逐球公開資料研究捕手配球策略對打席結果的影響，延伸出一個問題：讓 LLM agent 做配球建議時，" +
-      "它的答案有多少是真推理、多少是複述訓練語料裡看過的內容。自建依變數（xwOBAcon-CPBL）上游的得分期望表" +
-      "跟野球革命公開的 RE288 API 對帳：形狀一致（Pearson r=0.999），量值差約 5% 還沒釐清。把「不能先看結果再回頭調規則」做成" +
-      "程式碼層級的機制而非自律：資料一旦鎖定就無法再存取，存取會直接丟例外。最近一次覆核靠這套機制抓到自己的錯——" +
-      "依變數的計算方式讓驗證集偷看到自己要驗證的資料，已在正式分析前修正。",
-    stack: ["Python", "pandas", "統計檢定", "預先登記機制"],
+      "SIERA 是美國職棒用來估計投手實力的指標。這個專題把它搬到中華職棒的公開資料上，檢驗它能不能比 FIP、" +
+      "去年 ERA 更準地預測投手隔年的 ERA。我負責測試框架與評分：比較多種重新估計係數的方法，" +
+      "用配對 bootstrap 檢定差距是不是真的，換評分方式或拿掉單一年度後就消失的優勢不算數。",
+    stack: ["Python", "pandas", "scikit-learn", "統計檢定"],
     status: "研究進行中，校內畢業專題，原始碼未公開",
   },
   {
@@ -110,10 +108,10 @@ export const systemsProjects: Project[] = [
   {
     slug: "pylsm",
     name: "pylsm",
-    tagline: "手刻 LSM-tree 鍵值儲存引擎",
+    tagline: "LSM-tree 鍵值儲存引擎",
     description:
-      "從零手刻 LSM-tree 鍵值儲存引擎（mini LevelDB / RocksDB 核心）：skiplist memtable、" +
-      "WAL 崩潰復原、手刻 SSTable 磁碟格式、Bloom filter（double-hashing）、leveled compaction。" +
+      "LSM-tree 鍵值儲存引擎（mini LevelDB / RocksDB 核心），以 Claude Code 協作開發：skiplist memtable、" +
+      "WAL 崩潰復原、自訂 SSTable 磁碟格式、Bloom filter（double-hashing）、leveled compaction。" +
       "零第三方執行期相依，純 Python 標準庫，132 個測試全綠。",
     stack: ["Python 標準庫", "pytest", "ruff", "GitHub Actions CI"],
     status: "五階段全完成",

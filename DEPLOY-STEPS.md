@@ -5,7 +5,7 @@
 
 ## 1. 建立 GitHub repo 並推送（可選，但建議）
 
-這個新專案目前只在本機 `~/workspace/personal-site`，還沒推上 GitHub。若要讓 Railway
+這個專案已在 GitHub（`takowei/personal-site`，公開），下面建立遠端的指令不用再跑。若要讓 Railway
 接 GitHub 自動部署，需要先有一個遠端 repo。可以自己在 github.com 建一個新 repo（public
 或 private 皆可），然後：
 
