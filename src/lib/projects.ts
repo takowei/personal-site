@@ -18,8 +18,8 @@ export const researchProjects: Project[] = [
     tagline: "東華大學資工系，指導教授雍忠",
     description:
       "用中華職棒逐球公開資料研究捕手配球策略對打席結果的影響，延伸出一個問題：讓 LLM agent 做配球建議時，" +
-      "它的答案有多少是真推理、多少是複述訓練語料裡看過的內容。自建依變數（xwOBAcon-CPBL）用兩條獨立路徑對帳，" +
-      "跟野球革命官方 RE288 API 比對後 Pearson r=0.999，確認統計權重可信。把「不能先看結果再回頭調規則」做成" +
+      "它的答案有多少是真推理、多少是複述訓練語料裡看過的內容。自建依變數（xwOBAcon-CPBL）上游的得分期望表" +
+      "跟野球革命公開的 RE288 API 對帳：形狀一致（Pearson r=0.999），量值差約 5% 還沒釐清。把「不能先看結果再回頭調規則」做成" +
       "程式碼層級的機制而非自律：資料一旦鎖定就無法再存取，存取會直接丟例外。最近一次覆核靠這套機制抓到自己的錯——" +
       "依變數的計算方式讓驗證集偷看到自己要驗證的資料，已在正式分析前修正。",
     stack: ["Python", "pandas", "統計檢定", "預先登記機制"],
@@ -32,8 +32,8 @@ export const researchProjects: Project[] = [
     description:
       "多數 agent 評測報告的做法是「跑 N 個版本、挑最好的分數對外講」，但這個做法本身會系統性高估（winner's curse）。" +
       "第一版借用量化金融的 Deflated Sharpe Ratio 硬套過來，後來重新查了一輪 LLM 評測領域文獻，找到更貼題的方法（SIREN，" +
-      "2026 年論文），就把已經寫好、能跑的舊版本換掉。蒙地卡羅驗證：沒校正前的假陽性率 65.3%，校正後降到 0.27%，" +
-      "樂觀偏誤縮減 98.3%。",
+      "2026 年論文），就把已經寫好、能跑的舊版本換掉。蒙地卡羅驗證：平均樂觀偏誤從 +0.1031 降到 +0.0018，" +
+      "縮減 98.3%。",
     stack: ["Python", "統計方法", "Monte Carlo 驗證"],
     status: "工具已完工，17 tests，原始碼未公開",
   },
@@ -47,7 +47,7 @@ export const researchProjects: Project[] = [
       "但一個子類別的方法簽名沒跟著改，結果是 306 個單元測試全綠，卻在第一次真實呼叫就丟 TypeError。" +
       "單元測試全綠不代表那條真實路徑真的走得通。",
     stack: ["Python", "評測環境設計"],
-    status: "prereg 已鎖定，全量實驗執行中，原始碼未公開",
+    status: "全量實驗 10/10 格已完成，報告已寫完，原始碼未公開",
   },
   {
     slug: "quant-validation-engine",
@@ -72,7 +72,7 @@ export const systemsProjects: Project[] = [
     description:
       "把個人特價爬蟲腳本重寫成多使用者 SaaS：FastAPI 三層架構（router/service/repository）、" +
       "自刻 JWT access/refresh 認證、達標/降價偵測純函式、APScheduler 排程、Docker 容器化。" +
-      "前端為 React + TypeScript + Vite 單頁應用。60 個 pytest 測試 + GitHub Actions CI。",
+      "前端為 React + TypeScript + Vite 單頁應用。104 個 pytest 測試 + GitHub Actions CI。",
     stack: [
       "Python",
       "FastAPI",
@@ -93,9 +93,9 @@ export const systemsProjects: Project[] = [
     name: "repovet",
     tagline: "GitHub repo / 套件信任體檢 CLI",
     description:
-      "開發者選型前的一鍵信任體檢：輸入 GitHub repo 或 npm/PyPI 套件，輸出假 star、殭屍維護、" +
-      "幻覺依賴、AI-slop 特徵四項訊號評分，每分皆附可驗證證據，核心是可重跑的統計規則而非 LLM 黑箱。" +
-      "103 個測試全綠，已公開發布並附每日掃描排行榜。",
+      "開發者選型前的一鍵信任體檢：輸入 GitHub repo 或 npm/PyPI 套件，檢查殭屍維護、幻覺依賴與 AI-slop 特徵，" +
+      "每分皆附可驗證證據，核心是可重跑的統計規則而非 LLM 黑箱。250 個測試全綠。" +
+      "2026-12 起停止開發：GitHub 收緊權限後，假 star 訊號對別人的 repo 已不能用，排行榜停在 2026-07-16。",
     stack: [
       "Python",
       "GitHub REST/GraphQL",
@@ -114,7 +114,7 @@ export const systemsProjects: Project[] = [
     description:
       "從零手刻 LSM-tree 鍵值儲存引擎（mini LevelDB / RocksDB 核心）：skiplist memtable、" +
       "WAL 崩潰復原、手刻 SSTable 磁碟格式、Bloom filter（double-hashing）、leveled compaction。" +
-      "零第三方執行期相依，純 Python 標準庫，105/105 測試全綠。",
+      "零第三方執行期相依，純 Python 標準庫，132 個測試全綠。",
     stack: ["Python 標準庫", "pytest", "ruff", "GitHub Actions CI"],
     status: "五階段全完成",
     repoUrl: "https://github.com/takowei/pylsm",
